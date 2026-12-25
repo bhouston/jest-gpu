@@ -1,13 +1,57 @@
 {
   "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "options": { "typeAware": true },
-  "categories": { "correctness": "error", "suspicious": "warn" },
-  "plugins": ["eslint", "typescript", "oxc", "unicorn"],
-  "rules": { "eslint/no-underscore-dangle": "off" },
+  "options": {
+    "typeAware": true
+  },
+  "categories": {
+    "correctness": "error",
+    "suspicious": "warn"
+  },
+  "plugins": ["eslint", "typescript", "oxc", "unicorn", "import"],
+  "rules": {
+    "eslint/eqeqeq": "error",
+    "eslint/no-param-reassign": "error",
+    "eslint/no-underscore-dangle": "off",
+    "import/no-cycle": "error",
+    "import/no-duplicates": "error",
+    "import/no-named-as-default": "off",
+    "import/no-unassigned-import": "off",
+    "typescript/consistent-type-imports": "error",
+    "typescript/no-deprecated": "error",
+    "typescript/no-misused-promises": [
+      "error",
+      {
+        "checksVoidReturn": {
+          "attributes": false
+        }
+      }
+    ],
+    "typescript/no-unnecessary-condition": [
+      "error",
+      {
+        "allowConstantLoopConditions": true
+      }
+    ],
+    "typescript/prefer-nullish-coalescing": [
+      "error",
+      {
+        "ignorePrimitives": {
+          "string": true
+        }
+      }
+    ],
+    "typescript/switch-exhaustiveness-check": [
+      "error",
+      {
+        "considerDefaultExhaustiveForUnions": true
+      }
+    ],
+    "unicorn/prefer-node-protocol": "error"
+  },
   "overrides": [
     {
       "files": ["**/*.test.ts"],
-      "plugins": ["eslint", "typescript", "oxc", "unicorn", "jest"]
+      "plugins": ["eslint", "typescript", "oxc", "unicorn", "import", "jest"]
     }
   ]
 }

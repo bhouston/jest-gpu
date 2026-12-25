@@ -14,7 +14,7 @@ it('renders a three.js torus knot with WebGPURenderer', async () => {
   const camera = new THREE.PerspectiveCamera(50, 1, 0.1, 100);
   camera.position.z = 3;
   scene.add(new THREE.Mesh(new THREE.TorusKnotGeometry(0.7, 0.25, 128, 32), new THREE.MeshNormalMaterial()));
-  await renderer.renderAsync(scene, camera);
+  renderer.render(scene, camera);
 
   const { width, height, data } = await canvas.readPixels();
   const corner = (1 * width + 1) * 4;

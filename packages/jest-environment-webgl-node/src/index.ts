@@ -91,7 +91,7 @@ function initialize({ api, backend }: InitOptions): void {
   const display = nodeWebGL.getDisplayInfo();
   const mismatch =
     display &&
-    ((backend && backend !== 'default' && backend !== display.backend) ||
+    (Boolean(backend && backend !== 'default' && backend !== display.backend) ||
       (api && api !== 'auto' && api !== display.api));
   if (mismatch) {
     throw new Error(

@@ -46,13 +46,13 @@
     "jest": "^30.5.2",
     "jest-environment-node": "^30.5.2",
     "lint-staged": "^17.5.1",
-    "oxfmt": "^0.75.0",
-    "oxlint": "^1.90.0",
-    "oxlint-tsgolint": "^7.0.2005",
+    "oxfmt": "^0.84.0",
+    "oxlint": "^1.99.0",
+    "oxlint-tsgolint": "^7.1.2000",
     "publint": "^0.3.24",
     "semantic-release": "^25.0.9",
     "tsdown": "^0.23.0",
-    "typescript": "7.1.0-beta"
+    "typescript": "7.1.2"
   },
   "lint-staged": {
     "*.{js,ts,mjs,cjs}": [

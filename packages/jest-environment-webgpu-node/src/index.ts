@@ -30,6 +30,7 @@ const domShims = (
       callback(global.performance.now());
     }, 16);
     animationFrames.set(handle, global.clearTimeout);
+    // oxlint-disable-next-line typescript/no-unnecessary-condition -- fake timers can hand back a handle without unref
     handle.unref?.();
     return handle;
   };

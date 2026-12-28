@@ -2,7 +2,7 @@
   <a href="https://npmjs.com/package/jest-environment-webgpu-node"><img src="https://img.shields.io/npm/v/jest-environment-webgpu-node.svg" alt="npm package"></a>
   <a href="https://www.npmtrends.com/jest-environment-webgpu-node"><img src="https://img.shields.io/npm/dw/jest-environment-webgpu-node.svg" alt="npm downloads"></a>
   <a href="https://codecov.io/gh/bhouston/jest-gpu"><img src="https://codecov.io/gh/bhouston/jest-gpu/branch/main/graph/badge.svg" alt="coverage"></a>
-  <a href="https://github.com/bhouston/jest-gpu/actions/workflows/verify.yml"><img src="https://raw.githubusercontent.com/bhouston/jest-gpu/rattlescript-badges/verified.svg" alt="RattleScript verified coverage in selected modules"></a>
+  <a href="https://github.com/bhouston/jest-gpu/actions/workflows/verify.yml"><img src="https://raw.githubusercontent.com/bhouston/jest-gpu/rattlescript-badges/verified.svg" alt="RattleScript verified coverage in the WebGPU environment project"></a>
   <a href="https://discord.gg/fwupDN493R"><img src="https://img.shields.io/badge/chat-discord-blue?style=flat&logo=discord" alt="discord chat"></a>
   <a href="https://jest-gpu.ben3d.ca/"><img src="https://img.shields.io/badge/docs-read-blue?style=flat" alt="documentation"></a>
 </p>

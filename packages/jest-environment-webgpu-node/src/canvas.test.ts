@@ -63,11 +63,17 @@ it('rejects pixel readback formats whose memory layout is not RGBA8', async () =
   await expect(canvas.readPixels()).rejects.toThrow(/supports only 8-bit RGBA\/BGRA.*rgba16float/);
 });
 
-it('destroys the staging buffer when pixel readback fails', async () => {
+it.each(['map', 'unmap'])('destroys the staging buffer when %s fails', async (stage) => {
   const destroy = jest.fn();
   const buffer = {
-    mapAsync: jest.fn<() => Promise<void>>().mockRejectedValue(new Error('map failed')),
-    mapState: 'unmapped',
+    async mapAsync() {
+      if (stage === 'map') throw new Error('map failed');
+    },
+    mapState: stage === 'map' ? 'unmapped' : 'mapped',
+    getMappedRange: () => new ArrayBuffer(256),
+    unmap() {
+      throw new Error('unmap failed');
+    },
     destroy,
   };
   const fakeDevice = {
@@ -79,7 +85,7 @@ it('destroys the staging buffer when pixel readback fails', async () => {
   const canvas = createCanvas(1, 1);
   canvas.getContext('webgpu').configure({ device: fakeDevice as unknown as GPUDevice, format: 'rgba8unorm' });
 
-  await expect(canvas.readPixels()).rejects.toThrow('map failed');
+  await expect(canvas.readPixels()).rejects.toThrow(new Error(stage + ' failed'));
   expect(destroy).toHaveBeenCalledTimes(1);
 });
 
@@ -114,3 +120,23 @@ it('keeps the texture across frames, but recreates it on resize or reconfigure',
   context.unconfigure();
   expect(context.getConfiguration()).toBeNull();
 });
+
+for (const format of ['rgba8unorm-srgb', 'bgra8unorm-srgb'] as const) {
+  it(`preserves channel order across padded rows for ${format}`, async () => {
+    const canvas = createCanvas(65, 2);
+    const context = canvas.getContext('webgpu');
+    context.configure({ device, format, usage: GPUTextureUsage.COPY_DST });
+    const texture = context.getCurrentTexture();
+    expect(texture.usage).toBe(GPUTextureUsage.COPY_DST | GPUTextureUsage.COPY_SRC | GPUTextureUsage.RENDER_ATTACHMENT);
+    const pixels = new Uint8Array(65 * 2 * 4);
+    pixels.set([1, 2, 3, 4], 64 * 4);
+    pixels.set([5, 6, 7, 8], 65 * 4);
+    device.queue.writeTexture({ texture }, pixels, { bytesPerRow: 65 * 4 }, [65, 2]);
+    const { data } = await canvas.readPixels();
+    expect(data.length).toBe(pixels.length);
+    expect(Array.from(data.subarray(64 * 4, 66 * 4))).toEqual(
+      format === 'rgba8unorm-srgb' ? [1, 2, 3, 4, 5, 6, 7, 8] : [3, 2, 1, 4, 7, 6, 5, 8],
+    );
+    context.unconfigure();
+  });
+}

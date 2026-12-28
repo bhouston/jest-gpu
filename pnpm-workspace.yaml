@@ -9,6 +9,9 @@ allowBuilds:
   '@swc/core': true
   '@parcel/watcher': true
   unrs-resolver: true
+minimumReleaseAgeExclude:
+  - '@rattlescript/cli@0.0.16'
+  - '@rattlescript/core@0.0.16'
 overrides:
   # sockjs (webpack-dev-server) pins websocket-driver below the patched 0.8.
   'sockjs>websocket-driver': ^0.8.3

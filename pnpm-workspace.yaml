@@ -21,7 +21,7 @@ overrides:
   tinypool: ^2.1.2
   # Docusaurus pulls older HTML and selector parsers through Cheerio and SVGO.
   'parse5@>=7 <8.1.1': ^8.1.1
-  'domutils@<4.1.0': ^4.1.0
+  'domutils@<4.1.0': 4.1.2
   'css-what@<8.1.0': ^8.1.0
   # Jest, test-exclude and TypeDoc still request older glob implementations.
   'glob@>=10 <14.0.6': ^14.0.6
@@ -29,5 +29,6 @@ overrides:
   # The release plugin pins semver below the patched version.
   'semver@>=7 <7.8.6': ^7.8.6
 patchedDependencies:
+  domutils@4.1.2: patches/domutils@4.1.2.patch
   # Drop this patch once TypeDoc uses minimatch 11's public partial-match API.
   typedoc@0.28.20: patches/typedoc@0.28.20.patch

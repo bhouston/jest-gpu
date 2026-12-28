@@ -8,6 +8,16 @@ export type RgbaImage = {
   data: Uint8Array;
 };
 
+/**
+ * WebGPU buffer copies require a 256-byte row stride. RGBA8 uses four bytes per pixel.
+ * @requires width >= 1 && width <= 4294967295
+ * @ensures result % 256 === 0
+ * @ensures result >= width * 4 && result < width * 4 + 256
+ */
+function alignedBytesPerRow(width: number): number {
+  return Math.ceil((width * 4) / 256) * 256;
+}
+
 const COPY_SRC = 0x01;
 const RENDER_ATTACHMENT = 0x10;
 const MAP_READ = 0x01;
@@ -79,7 +89,7 @@ export class HeadlessCanvasContext {
     }
     const texture = this.getCurrentTexture();
     const { width, height } = texture;
-    const bytesPerRow = Math.ceil((width * 4) / 256) * 256;
+    const bytesPerRow = alignedBytesPerRow(width);
     const buffer = device.createBuffer({ size: bytesPerRow * height, usage: MAP_READ | COPY_DST });
     try {
       const encoder = device.createCommandEncoder();

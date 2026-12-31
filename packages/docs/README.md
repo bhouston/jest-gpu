@@ -1,5 +1,10 @@
 # Documentation website
 
+<p align="center">
+  <a href="https://codecov.io/gh/bhouston/jest-gpu"><img src="https://codecov.io/gh/bhouston/jest-gpu/branch/main/graph/badge.svg" alt="coverage"></a>
+  <a href="https://github.com/bhouston/jest-gpu/actions/workflows/verify.yml"><img src="https://raw.githubusercontent.com/bhouston/jest-gpu/verifyscript-badges/verified.svg" title="Repository verification coverage" alt="VerifyScript verified coverage in the WebGPU environment project"></a>
+</p>
+
 Docusaurus site for jest-gpu, deployed to <https://jest-gpu.ben3d.ca/>.
 
 From the repository root:

@@ -10,8 +10,8 @@ allowBuilds:
   '@parcel/watcher': true
   unrs-resolver: true
 minimumReleaseAgeExclude:
-  - 'verifyscript@0.0.21'
-  - '@verifyscript/core@0.0.21'
+  - verifyscript
+  - '@verifyscript/*'
   - yargs-file-commands@2.1.2
 overrides:
   # sockjs (webpack-dev-server) pins websocket-driver below the patched 0.8.

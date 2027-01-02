@@ -13,7 +13,7 @@
     "prepare": "husky",
     "build": "pnpm -r --filter \"./packages/*\" --filter \"!@jest-gpu/docs\" build",
     "tsc": "pnpm build && pnpm -r tsc",
-    "verify": "vsc --safe-integer --project packages/jest-environment-webgpu-node",
+    "verify": "vsc",
     "test": "pnpm build && node --experimental-vm-modules node_modules/jest/bin/jest.js",
     "test:coverage": "pnpm build && node --experimental-vm-modules node_modules/jest/bin/jest.js --coverage",
     "test:watch": "node --experimental-vm-modules node_modules/jest/bin/jest.js --watch",

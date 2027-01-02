@@ -54,7 +54,7 @@
     "semantic-release": "^25.0.9",
     "tsdown": "^0.23.0",
     "typescript": "7.1.2",
-    "verifyscript": "0.0.24"
+    "verifyscript": "0.0.26"
   },
   "lint-staged": {
     "*.{js,ts,mjs,cjs}": [
